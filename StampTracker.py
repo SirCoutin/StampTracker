@@ -1,6 +1,7 @@
 from playwright.sync_api import sync_playwright
 from Data_to_scrape import configs as cfg
 from bs4 import BeautifulSoup
+from ParseData import parse_data as parse
 import SQL_Insert_Data as s
 
 class ScrapingConfig:
@@ -47,8 +48,8 @@ def scraping(config):
 
     records = []
 
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
+    with sync_playwright() as play:
+        browser = play.chromium.launch(headless=False)
         context = browser.new_context(
             user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
             locale="en-US",
@@ -102,7 +103,7 @@ def scraping(config):
                         cleaned_link = web_raw_link.split("?")[0]
                         
                         if cleaned_link in URL_CHECK:
-                            s.insert_data(records)
+                            parse(records)
                             break
                         
                         else:
@@ -117,22 +118,22 @@ def scraping(config):
                 elif page_num > 15:
                     print("Reached page limit. Ending scrape.")
                     browser.close()
-                    s.insert_data(records)
+                    parse(records)
                     return
                 
                 else:
                     print("No more new items found. Ending scrape.")
                     browser.close()
-                    s.insert_data(records)
+                    parse(records)
                     return
 
                 # No more items inside of the items list.         
                 print("No more new items found. Ending scrape.")
-                s.insert_data(records)
+                parse(records)
 
             except Exception as e:
                 print(f"Error scraping page: {e}")
-                s.insert_data(records)
+                parse(records)
                 
             page.close()
             
