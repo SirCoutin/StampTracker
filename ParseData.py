@@ -24,8 +24,6 @@ def parse_data(records):
         df['region'] = df["country"].apply(lambda x: detect_region(x, regions))
         df['stamp_catalogue_nr'] = df["title"].apply(lambda x: detect_cat_num(x, pattern))
         
-        print(df)
-        
         return s.insert_data(df.to_dict(orient='records'))
     except:
         print("Items previously added to DB, moving on to next.")

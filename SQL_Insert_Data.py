@@ -2,10 +2,9 @@ import sqlite3
 import os
 
 # Connect to the SQLite database (or create it if it doesn't exist)
-DB_NAME = '/mnt/c/Users/Admin/Documents/StampProjects/StampTracker/ebay_stamp_tracking.db'
+DB_NAME = 'C:/Users/Coutin/Documents/GitHub/StampTracker/ebay_stamp_tracking.db'
 
 def create_db():
-    
     if not os.path.exists(DB_NAME):
         conn = sqlite3.connect(DB_NAME)
         
